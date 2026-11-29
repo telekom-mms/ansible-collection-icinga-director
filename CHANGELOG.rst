@@ -4,6 +4,9 @@ telekom\_mms.icinga\_director Release Notes
 
 .. contents:: Topics
 
+v2.7.1
+======
+
 v2.7.0
 ======
 
