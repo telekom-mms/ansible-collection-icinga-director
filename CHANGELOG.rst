@@ -4,6 +4,19 @@ telekom\_mms.icinga\_director Release Notes
 
 .. contents:: Topics
 
+v2.7.0
+======
+
+Minor Changes
+-------------
+
+- fix(role): Fix loop variables, hide secrets in output, correct icinga_job docs (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/340)
+
+Bugfixes
+--------
+
+- add icinga_dependency_* to action_group (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/339)
+
 v2.6.2
 ======
 

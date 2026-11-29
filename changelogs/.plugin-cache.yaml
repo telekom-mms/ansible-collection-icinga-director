@@ -1,10 +1,18 @@
-objects: {}
+objects:
+  role:
+    ansible_icinga:
+      description: Configure an Icinga instance with Icinga Director
+      name: ansible_icinga
+      version_added: null
 plugins:
   become: {}
   cache: {}
   callback: {}
   cliconf: {}
   connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
+  filter: {}
   httpapi: {}
   inventory:
     icinga_director_inventory:
@@ -256,5 +264,6 @@ plugins:
   netconf: {}
   shell: {}
   strategy: {}
+  test: {}
   vars: {}
-version: 2.6.2
+version: 2.7.0
