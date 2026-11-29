@@ -37,7 +37,7 @@ Parameters
   job_class (False, str, None)
     The fully\-qualified PHP class name of the job implementation.
 
-    Examples are :literal:`Icinga\\Module\\Director\\Job\\ImportRunJob` to run an import source or :literal:`Icinga\\Module\\Director\\Job\\SyncRunJob` to run a sync rule.
+    Examples are :literal:`Icinga\\Module\\Director\\Job\\ImportJob` to run an import source or :literal:`Icinga\\Module\\Director\\Job\\SyncJob` to run a sync rule.
 
     Required when creating a new job.
 
@@ -61,9 +61,9 @@ Parameters
   settings (False, dict, None)
     A dict of job\-class\-specific settings stored as key\-value pairs in the Director director\_job\_setting table.
 
-    For :literal:`Icinga\\Module\\Director\\Job\\ImportJob` use :literal:`source\_name` to reference the import source by name and :literal:`run\_import` set to :literal:`"y"` to actually run the import (default :literal:`"n"` only checks for changes).
+    For :literal:`Icinga\\Module\\Director\\Job\\ImportJob` use :literal:`source` to reference the import source by name and :literal:`run\_import` set to :literal:`"y"` to actually run the import. Director compares :literal:`run\_import` with :literal:`"y"` literally, so any other value (\ :literal:`true`\ , :literal:`"1"`\ ) only checks for changes.
 
-    For :literal:`Icinga\\Module\\Director\\Job\\SyncJob` use :literal:`rule\_name` to reference the sync rule by name and :literal:`apply\_changes` set to :literal:`"y"` to actually apply changes (default :literal:`"n"` only checks).
+    For :literal:`Icinga\\Module\\Director\\Job\\SyncJob` use :literal:`rule` to reference the sync rule by name and :literal:`apply\_changes` set to :literal:`true` to actually apply changes (default :literal:`false` only checks).
 
 
   append (optional, bool, None)
@@ -164,9 +164,12 @@ Examples
         url_username: "{{ icinga_user }}"
         url_password: "{{ icinga_pass }}"
         job_name: "Run CMDB Import"
-        job_class: "Icinga\\Module\\Director\\Job\\ImportRunJob"
+        job_class: "Icinga\\Module\\Director\\Job\\ImportJob"
         run_interval: 3600
         disabled: false
+        settings:
+          source: "My Import Source"
+          run_import: "y"
 
     - name: Create a director job to run a sync rule during business hours
       telekom_mms.icinga_director.icinga_job:
@@ -175,9 +178,12 @@ Examples
         url_username: "{{ icinga_user }}"
         url_password: "{{ icinga_pass }}"
         job_name: "Run Host Sync"
-        job_class: "Icinga\\Module\\Director\\Job\\SyncRunJob"
+        job_class: "Icinga\\Module\\Director\\Job\\SyncJob"
         run_interval: 900
         timeperiod: "business-hours"
+        settings:
+          rule: "Sync Hosts from CMDB"
+          apply_changes: true
 
     - name: Disable a director job
       telekom_mms.icinga_director.icinga_job:
