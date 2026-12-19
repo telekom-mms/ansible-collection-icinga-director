@@ -7,6 +7,11 @@ telekom\_mms.icinga\_director Release Notes
 v2.7.1
 ======
 
+Bugfixes
+--------
+
+- fix(role): Pass host command_endpoint and notification time options (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/348)
+
 v2.7.0
 ======
 
