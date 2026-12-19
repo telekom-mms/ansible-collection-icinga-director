@@ -79,6 +79,10 @@
       - name: "cust-tst-frontend"
         imports:
           - empty-hosts
+      - name: "cust-tst-satellite-client"
+        imports:
+          - empty-hosts
+        command_endpoint: cust-live-api01
     icinga_host_templates:
       - name: "empty-hosts"
     icinga_notifications:
@@ -92,6 +96,14 @@
         types:
           - Problem
           - Recovery
+      - name: "cust_e-mail_service_office_hours"
+        apply_to: service
+        imports:
+          - cust_e-mail_description_template
+        time_period: "8x5"
+        times_begin: 60
+        times_end: 600
+        disabled: true
     icinga_notification_templates:
       - name: "cust_e-mail_description_template"
         notification_command: "mail_notification_with_description"
@@ -175,3 +187,29 @@
           - foo-dependency-template
         apply_to: host
         assign_filter: 'host.name="cust-tst-frontend"'
+  post_tasks:
+    - name: Query the host with a command endpoint
+      telekom_mms.icinga_director.icinga_host_info:
+        url: "{{ icinga_url }}"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        query: "cust-tst-satellite-client"
+      register: host_result
+      when: not ansible_check_mode
+    - name: Query the notification with a time period
+      telekom_mms.icinga_director.icinga_notification_info:
+        url: "{{ icinga_url }}"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        query: "cust_e-mail_service_office_hours"
+      register: notification_result
+      when: not ansible_check_mode
+    - name: Check that the role passed the per-item options to the modules
+      ansible.builtin.assert:
+        that:
+          - host_result.objects[0].command_endpoint == "cust-live-api01"
+          - notification_result.objects[0].period == "8x5"
+          - notification_result.objects[0].times_begin | int == 60
+          - notification_result.objects[0].times_end | int == 600
+          - notification_result.objects[0].disabled
+      when: not ansible_check_mode

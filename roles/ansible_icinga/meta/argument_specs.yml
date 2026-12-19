@@ -510,6 +510,10 @@ argument_specs:
                 Though this is not required to be defined in the director, you
                 still have to supply a check_command in a host or host-template.
             type: str
+          command_endpoint:
+            description:
+              - The endpoint where commands are executed on.
+            type: str
           notes:
             description:
               - Additional notes for this object.

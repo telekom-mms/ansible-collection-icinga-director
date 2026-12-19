@@ -19,7 +19,10 @@
     apply_to: "{{ notification.apply_to | default(omit) }}"
     assign_filter: "{{ notification.assign_filter | default(omit) }}"
     imports: "{{ notification.imports | default(omit) }}"
-    period: "{{ notification.period | default(omit) }}"
+    period: "{{ notification.time_period | default(notification.period) | default(omit) }}"
+    times_begin: "{{ notification.times_begin | default(omit) }}"
+    times_end: "{{ notification.times_end | default(omit) }}"
+    disabled: "{{ notification.disabled | default(omit) }}"
     vars: "{{ notification.vars | default(omit) }}"
   retries: 3
   delay: 3
