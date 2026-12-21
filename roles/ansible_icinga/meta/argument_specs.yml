@@ -913,6 +913,14 @@ argument_specs:
                 Check command timeout in seconds. Overrides the CheckCommand's
                 timeout attribute.
             type: str
+          command_endpoint:
+            description:
+              - The endpoint where commands are executed on.
+            type: str
+          display_name:
+            description:
+              - Alternative name for services that use this template.
+            type: str
           enable_active_checks:
             description:
               - Whether to actively check this object.
@@ -920,6 +928,10 @@ argument_specs:
           enable_event_handler:
             description:
               - Whether to enable event handlers this object.
+            type: bool
+          enable_flapping:
+            description:
+              - Whether flap detection is enabled on this object.
             type: bool
           enable_notifications:
             description:
@@ -942,6 +954,18 @@ argument_specs:
               - The service state changes into a hard state
               - The service state recovers from a soft or hard state to OK/Up
             type: str
+          flapping_threshold_high:
+            description:
+              - >-
+                Flapping upper bound in percent for a service to be considered
+                flapping.
+            type: str
+          flapping_threshold_low:
+            description:
+              - >-
+                Flapping lower bound in percent for a service to be considered
+                not flapping.
+            type: str
           groups:
             description:
               - Service groups that should be directly assigned to this service.
@@ -956,6 +980,17 @@ argument_specs:
             type: list
             elements: str
             default: []
+          icon_image:
+            description:
+              - An URL pointing to an icon for this object.
+              - >-
+                Try "tux.png" for icons relative to public/img/icons or "cloud"
+                (no extension) for items from the Icinga icon font.
+            type: str
+          icon_image_alt:
+            description:
+              - Alternative text to be shown in case above icon is missing.
+            type: str
           imports:
             description:
               - Importable templates, add as many as you want.
