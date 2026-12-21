@@ -145,6 +145,15 @@
         check_interval: 60
         retry_interval: 30
         use_agent: true
+      - name: "check_procs_satellite"
+        check_command: procs
+        command_endpoint: cust-live-api01
+        display_name: "procs on satellite"
+        enable_flapping: true
+        flapping_threshold_high: "30.0"
+        flapping_threshold_low: "25.0"
+        icon_image: "tux.png"
+        icon_image_alt: "alt text"
     icinga_timeperiods:
       - name: "8x5"
         include: "8x5-templ"
@@ -204,6 +213,14 @@
         query: "cust_e-mail_service_office_hours"
       register: notification_result
       when: not ansible_check_mode
+    - name: Query the service template with a command endpoint
+      telekom_mms.icinga_director.icinga_service_template_info:
+        url: "{{ icinga_url }}"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        query: "check_procs_satellite"
+      register: service_template_result
+      when: not ansible_check_mode
     - name: Check that the role passed the per-item options to the modules
       ansible.builtin.assert:
         that:
@@ -212,4 +229,11 @@
           - notification_result.objects[0].times_begin | int == 60
           - notification_result.objects[0].times_end | int == 600
           - notification_result.objects[0].disabled
+          - service_template_result.objects[0].command_endpoint == "cust-live-api01"
+          - service_template_result.objects[0].display_name == "procs on satellite"
+          - service_template_result.objects[0].enable_flapping
+          - service_template_result.objects[0].flapping_threshold_high | float == 30.0
+          - service_template_result.objects[0].flapping_threshold_low | float == 25.0
+          - service_template_result.objects[0].icon_image == "tux.png"
+          - service_template_result.objects[0].icon_image_alt == "alt text"
       when: not ansible_check_mode

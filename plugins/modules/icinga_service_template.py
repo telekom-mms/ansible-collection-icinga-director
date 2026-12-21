@@ -63,6 +63,14 @@ options:
     description:
       - Check command timeout in seconds. Overrides the CheckCommand's timeout attribute.
     type: str
+  command_endpoint:
+    description:
+      - The endpoint where commands are executed on.
+    type: str
+  display_name:
+    description:
+      - Alternative name for services that use this template.
+    type: str
   enable_active_checks:
     description:
       - Whether to actively check this object.
@@ -183,6 +191,8 @@ EXAMPLES = """
     url: "{{ icinga_url }}"
     url_username: "{{ icinga_user }}"
     url_password: "{{ icinga_pass }}"
+    command_endpoint: fooendpoint
+    display_name: foo service
     enable_flapping: true
     flapping_threshold_high: "30.0"
     flapping_threshold_low: "25.0"
@@ -245,6 +255,8 @@ def main():
         check_interval=dict(required=False),
         check_period=dict(required=False),
         check_timeout=dict(required=False),
+        command_endpoint=dict(type="str", required=False),
+        display_name=dict(type="str", required=False),
         enable_active_checks=dict(type="bool", required=False),
         enable_event_handler=dict(type="bool", required=False),
         enable_flapping=dict(type="bool", required=False),
@@ -280,6 +292,8 @@ def main():
         "check_interval",
         "check_period",
         "check_timeout",
+        "command_endpoint",
+        "display_name",
         "enable_active_checks",
         "enable_event_handler",
         "enable_flapping",
