@@ -9,6 +9,7 @@ releases:
         - 'fix(role): Align service template options between role and module (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/350)'
         - 'fix(role): Pass host command_endpoint and notification time options (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/348)'
       trivial:
+        - 'fix(tests): pin versions to repair doc workflow (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/352)'
         - 'fix(modules): import quote from urllib.parse instead of deprecated six
           (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/349)'
     release_date: '2026-11-29'
