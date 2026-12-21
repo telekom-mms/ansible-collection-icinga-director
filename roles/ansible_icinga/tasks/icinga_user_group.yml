@@ -13,6 +13,7 @@
     object_name: "{{ user_group.name }}"
     display_name: "{{ user_group.display_name | default(omit) }}"
     disabled: "{{ user_group.disabled | default(omit) }}"
+    zone: "{{ user_group.zone | default(omit) }}"
   retries: 3
   delay: 3
   register: result

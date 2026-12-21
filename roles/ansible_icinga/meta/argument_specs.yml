@@ -357,6 +357,10 @@ argument_specs:
             description:
               - Your regular check interval.
             type: str
+          command_endpoint:
+            description:
+              - The endpoint where commands are executed on.
+            type: str
           disabled:
             description:
               - Disabled objects will not be deployed.

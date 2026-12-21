@@ -17,6 +17,7 @@
     check_interval: "{{ host_template.check_interval | default(omit) }}"
     check_period: "{{ host_template.check_period | default(omit) }}"
     check_timeout: "{{ host_template.check_timeout | default(omit) }}"
+    command_endpoint: "{{ host_template.command_endpoint | default(omit) }}"
     disabled: "{{ host_template.disabled | default(omit) }}"
     display_name: "{{ host_template.display_name | default(omit) }}"
     enable_active_checks: "{{ host_template.enable_active_checks | default(omit) }}"
