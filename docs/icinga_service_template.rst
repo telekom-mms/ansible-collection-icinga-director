@@ -46,6 +46,14 @@ Parameters
     Check command timeout in seconds. Overrides the CheckCommand's timeout attribute.
 
 
+  command_endpoint (optional, str, None)
+    The endpoint where commands are executed on.
+
+
+  display_name (optional, str, None)
+    Alternative name for services that use this template.
+
+
   enable_active_checks (optional, bool, None)
     Whether to actively check this object.
 
@@ -246,6 +254,8 @@ Examples
         url: "{{ icinga_url }}"
         url_username: "{{ icinga_user }}"
         url_password: "{{ icinga_pass }}"
+        command_endpoint: fooendpoint
+        display_name: foo service
         enable_flapping: true
         flapping_threshold_high: "30.0"
         flapping_threshold_low: "25.0"
