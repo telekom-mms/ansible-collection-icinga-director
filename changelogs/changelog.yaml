@@ -12,6 +12,8 @@ releases:
         - 'fix(tests): pin versions to repair doc workflow (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/352)'
         - 'fix(modules): import quote from urllib.parse instead of deprecated six
           (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/349)'
+        - Update release-drafter/release-drafter action to v8 (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/347)
+        - Update telekom-mms/.github digest to caaf38c (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/345)
     release_date: '2026-11-29'
   2.7.0:
     changes:
