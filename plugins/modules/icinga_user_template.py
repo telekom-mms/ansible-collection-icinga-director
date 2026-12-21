@@ -153,7 +153,8 @@ def main():
 
     if module.params["append"]:
         for k in data_keys:
-            if module.params[k]:
+            # false is a value to set, not a missing option
+            if module.params[k] or module.params[k] is False:
                 data[k] = module.params[k]
     else:
         for k in data_keys:
