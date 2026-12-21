@@ -11,6 +11,7 @@
     client_key: "{{ icinga_client_key | default(omit) }}"
     state: "{{ downtime.state | default(omit) }}"
     object_name: "{{ downtime.name }}"
+    disabled: "{{ downtime.disabled | default(omit) }}"
     author: "{{ downtime.author }}"
     comment: "{{ downtime.comment }}"
     fixed: "{{ downtime.fixed }}"

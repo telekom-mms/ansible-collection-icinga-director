@@ -14,15 +14,15 @@
   when: icinga_users is defined
   tags: user
 
-- name: Icinga user_group configuration
-  ansible.builtin.include_tasks: icinga_user_group.yml
-  when: icinga_user_groups is defined
-  tags: user_group
-
 - name: Icinga zone configuration
   ansible.builtin.include_tasks: icinga_zone.yml
   when: icinga_zones is defined
   tags: zone
+
+- name: Icinga user_group configuration
+  ansible.builtin.include_tasks: icinga_user_group.yml
+  when: icinga_user_groups is defined
+  tags: user_group
 
 - name: Icinga endpoint configuration
   ansible.builtin.include_tasks: icinga_endpoint.yml

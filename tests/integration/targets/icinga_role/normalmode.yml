@@ -85,6 +85,8 @@
         command_endpoint: cust-live-api01
     icinga_host_templates:
       - name: "empty-hosts"
+      - name: "satellite-hosts"
+        command_endpoint: cust-live-api01
     icinga_notifications:
       - name: "cust_e-mail_service"
         apply_to: service
@@ -118,6 +120,13 @@
           service.name="*"
         ranges:
           "monday": "05:20-05:35"
+      - name: "downtime_disabled"
+        author: "nobody"
+        comment: "not deployed"
+        fixed: true
+        apply_to: "host"
+        assign_filter: 'host.name="cust-tst-frontend"'
+        disabled: true
     icinga_service_applies:
       - name: "cust_availability"
         assign_filter: 'host.name="cust-tst-frontend"'
@@ -178,6 +187,8 @@
       - name: "foo-serviceset"
     icinga_user_groups:
       - name: "cust"
+      - name: "cust_zone"
+        zone: hosts
     icinga_user_templates:
       - name: "cust"
     icinga_dependency_templates:
@@ -221,6 +232,32 @@
         query: "check_procs_satellite"
       register: service_template_result
       when: not ansible_check_mode
+    - name: Query the host template with a command endpoint
+      telekom_mms.icinga_director.icinga_host_template_info:
+        url: "{{ icinga_url }}"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        query: "satellite-hosts"
+      register: host_template_result
+      when: not ansible_check_mode
+    - name: Query the disabled downtime
+      ansible.builtin.uri:
+        url: "{{ icinga_url }}/director/scheduled-downtime?name=downtime_disabled"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        force_basic_auth: true
+        headers:
+          Accept: application/json
+      register: downtime_result
+      when: not ansible_check_mode
+    - name: Query the user group with a zone
+      telekom_mms.icinga_director.icinga_user_group_info:
+        url: "{{ icinga_url }}"
+        url_username: "{{ icinga_user }}"
+        url_password: "{{ icinga_pass }}"
+        query: "cust_zone"
+      register: user_group_result
+      when: not ansible_check_mode
     - name: Check that the role passed the per-item options to the modules
       ansible.builtin.assert:
         that:
@@ -236,4 +273,7 @@
           - service_template_result.objects[0].flapping_threshold_low | float == 25.0
           - service_template_result.objects[0].icon_image == "tux.png"
           - service_template_result.objects[0].icon_image_alt == "alt text"
+          - host_template_result.objects[0].command_endpoint == "cust-live-api01"
+          - downtime_result.json.disabled | bool
+          - user_group_result.objects[0].zone == "hosts"
       when: not ansible_check_mode
