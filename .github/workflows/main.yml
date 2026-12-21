@@ -145,10 +145,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: 3.15
+          python-version: 3.14
 
       - name: Install antsibull-docs
-        run: pip install antsibull-docs --disable-pip-version-check
+        run: pip install -r doc-requirements.txt --disable-pip-version-check
 
       - name: Run collection docs linter
-        run: antsibull-docs  lint-collection-docs --plugin-docs --validate-collection-refs all --disallow-unknown-collection-refs --skip-rstcheck .
+        run: antsibull-docs lint-collection-docs --plugin-docs --validate-collection-refs all --disallow-unknown-collection-refs --skip-rstcheck .

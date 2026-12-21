@@ -25,6 +25,7 @@ build_ignore:
   - hacking
   - requirements.txt
   - test-requirements.txt
+  - doc-requirements.txt
   - tests
   - .tox
   - tox.ini
