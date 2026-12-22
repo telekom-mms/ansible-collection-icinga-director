@@ -14,6 +14,7 @@ releases:
           (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/349)'
         - Update release-drafter/release-drafter action to v8 (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/347)
         - Update telekom-mms/.github digest to caaf38c (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/345)
+        - Update github/codeql-action digest to 536ab0c (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/344)
     release_date: '2026-11-29'
   2.7.0:
     changes:
