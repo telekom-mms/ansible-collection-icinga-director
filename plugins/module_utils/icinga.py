@@ -50,6 +50,8 @@ class Icinga2APIObject(object):
         self.path = path
         self.data = data
         self.object_id = None
+        self.last_code = None
+        self.last_error = None
 
     def call_url(self, path, data="", method="GET"):
         """
@@ -104,6 +106,9 @@ class Icinga2APIObject(object):
             content = {}
         else:
             content = json.loads(rsp.read().decode("utf-8"))
+
+        self.last_code = info["status"]
+        self.last_error = error
 
         return {"code": info["status"], "data": content, "error": error}
 
@@ -318,6 +323,19 @@ class Icinga2APIObject(object):
             exists = self.exists()
         except Exception as e:
             self.module.fail_json(msg="exception when deleting: " + str(e))
+
+        # without a connection or a valid login it is unknown whether the object exists.
+        # when creating the object, the create request reports the same error.
+        if (
+            not exists
+            and (state == "absent" or self.module.check_mode)
+            and (self.last_code < 0 or self.last_code in (401, 403))
+        ):
+            self.module.fail_json(
+                msg="bad return code while querying: %d. Error message: %s"
+                % (self.last_code, self.last_error)
+            )
+
         if exists:
             diff_result["before"] = "state: present\n"
             if state == "absent":
