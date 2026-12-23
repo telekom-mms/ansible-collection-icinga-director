@@ -51,6 +51,9 @@
     - icinga_service.yml
     - icinga_scheduled_downtime.yml
 
+    # Test options set to false with append
+    - append_false.yml
+
     # Test info modules
     - icinga_command_template_info.yml
     - icinga_command_info.yml

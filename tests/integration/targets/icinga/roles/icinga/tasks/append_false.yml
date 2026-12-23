@@ -1,0 +1,164 @@
+---
+# This file is not generated from the module examples.
+# Options set to false have to be sent when appending to an existing object.
+- name: Create host template with enable_notifications
+  telekom_mms.icinga_director.icinga_host_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host_template
+    enable_notifications: true
+- name: Append enable_notifications false to host template
+  telekom_mms.icinga_director.icinga_host_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host_template
+    enable_notifications: false
+    append: true
+  register: append_host_template
+- name: Append enable_notifications false to host template again
+  telekom_mms.icinga_director.icinga_host_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host_template
+    enable_notifications: false
+    append: true
+  register: append_host_template_again
+- name: Create host with enable_notifications
+  telekom_mms.icinga_director.icinga_host:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host
+    enable_notifications: true
+    imports:
+      - appendfalse_host_template
+- name: Append enable_notifications false to host
+  telekom_mms.icinga_director.icinga_host:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host
+    enable_notifications: false
+    append: true
+  register: append_host
+- name: Append enable_notifications false to host again
+  telekom_mms.icinga_director.icinga_host:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host
+    enable_notifications: false
+    append: true
+  register: append_host_again
+- name: Create service template with enable_notifications
+  telekom_mms.icinga_director.icinga_service_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_service_template
+    enable_notifications: true
+- name: Append enable_notifications false to service template
+  telekom_mms.icinga_director.icinga_service_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_service_template
+    enable_notifications: false
+    append: true
+  register: append_service_template
+- name: Append enable_notifications false to service template again
+  telekom_mms.icinga_director.icinga_service_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_service_template
+    enable_notifications: false
+    append: true
+  register: append_service_template_again
+- name: Create user template with enable_notifications
+  telekom_mms.icinga_director.icinga_user_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_user_template
+    enable_notifications: true
+- name: Append enable_notifications false to user template
+  telekom_mms.icinga_director.icinga_user_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_user_template
+    enable_notifications: false
+    append: true
+  register: append_user_template
+- name: Append enable_notifications false to user template again
+  telekom_mms.icinga_director.icinga_user_template:
+    state: present
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_user_template
+    enable_notifications: false
+    append: true
+  register: append_user_template_again
+- name: Query the host after appending
+  telekom_mms.icinga_director.icinga_host_info:
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    query: appendfalse_host
+  register: append_host_info
+- name: Check that false was appended
+  ansible.builtin.assert:
+    that:
+      - append_host_template is changed
+      - append_host_template_again is not changed
+      - append_host is changed
+      - append_host_again is not changed
+      - append_service_template is changed
+      - append_service_template_again is not changed
+      - append_user_template is changed
+      - append_user_template_again is not changed
+      - not append_host_info.objects[0].enable_notifications
+- name: Remove host
+  telekom_mms.icinga_director.icinga_host:
+    state: absent
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host
+- name: Remove host template
+  telekom_mms.icinga_director.icinga_host_template:
+    state: absent
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_host_template
+- name: Remove service template
+  telekom_mms.icinga_director.icinga_service_template:
+    state: absent
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_service_template
+- name: Remove user template
+  telekom_mms.icinga_director.icinga_user_template:
+    state: absent
+    url: "{{ icinga_url }}"
+    url_username: "{{ icinga_user }}"
+    url_password: "{{ icinga_pass }}"
+    object_name: appendfalse_user_template

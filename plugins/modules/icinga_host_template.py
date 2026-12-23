@@ -408,7 +408,11 @@ def main():
 
     if module.params["append"]:
         for k in data_keys:
-            if module.params[k]:
+            # false is a value to set, except for "disabled": its default is false,
+            # so it cannot be told apart from an option that was not given
+            if module.params[k] or (
+                module.params[k] is False and k != "disabled"
+            ):
                 data[k] = module.params[k]
     else:
         for k in data_keys:
