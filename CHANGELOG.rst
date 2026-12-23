@@ -10,6 +10,7 @@ v2.7.1
 Bugfixes
 --------
 
+- fix(modules): Apply options set to false when append is used (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/353)
 - fix(role): Align service template options between role and module (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/350)
 - fix(role): Pass host command_endpoint and notification time options (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/348)
 - fix(role): Pass missing host template, user group and downtime options (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/351)
