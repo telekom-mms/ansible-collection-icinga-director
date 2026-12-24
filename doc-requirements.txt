@@ -1,2 +1,2 @@
-ansible-core==2.21.7
+ansible-core==2.22.1
 antsibull-docs==2.29.2
