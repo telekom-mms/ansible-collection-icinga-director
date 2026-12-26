@@ -97,16 +97,19 @@ def main():
     # execute the deployment
     icinga_deployment = Icinga2APIObject(module=module, path="/config/deploy", data=[])
     result = icinga_deployment.create()
-    # e.g. no deployment endpoint configured or the user may not deploy
-    if result["code"] >= 400 or result["code"] < 0 or not isinstance(result["data"], dict) or "checksum" not in result["data"]:
+    # without a checksum the director did not accept the deployment, e.g. because no deployment endpoint is configured
+    if "checksum" not in result["data"]:
         module.fail_json(msg="bad return code while creating: %d. Error message: %s" % (result["code"], result["error"]))
     # the deployment is asynchronous and I don't know of a way to check if it is finished.
     # so we need some sleep here. 2 seconds is a wild guess and a default, now it is a variable
     sleep(module.params["timeout"])
 
     # get the new deployment status
-    # still no config object if the first deployment on a new instance failed
-    create_deployment = icinga_deploy_status.query_deployment()["data"]["active_configuration"].get("config", "")
+    active_configuration = icinga_deploy_status.query_deployment()["data"]["active_configuration"]
+    # there must be an active config after a deployment, it is only missing if the deployment failed
+    if "config" not in active_configuration:
+        module.fail_json(msg="deployment failed")
+    create_deployment = active_configuration["config"]
 
     # when the old checksum, the checksum to be created and the new checksum are the same, nothing changed
     if result["data"]["checksum"] == active_deployment == create_deployment:
