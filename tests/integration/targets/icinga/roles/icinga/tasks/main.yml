@@ -120,6 +120,8 @@
     - wrong_host_icinga_service.yml
     - wrong_host_icinga_scheduled_downtime.yml
 
+    - wrong_absent.yml
+
     - wrong_pass_icinga_command_template.yml
     - wrong_pass_icinga_command.yml
     - wrong_pass_icinga_deploy.yml
