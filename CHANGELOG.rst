@@ -10,6 +10,7 @@ v2.7.1
 Bugfixes
 --------
 
+- fix(icinga_deploy): report a rejected deployment instead of a KeyError (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/354)
 - fix(modules): Apply options set to false when append is used (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/353)
 - fix(role): Align service template options between role and module (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/350)
 - fix(role): Pass host command_endpoint and notification time options (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/348)

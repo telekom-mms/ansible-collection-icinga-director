@@ -4,6 +4,8 @@ releases:
   2.7.1:
     changes:
       bugfixes:
+        - 'fix(icinga_deploy): report a rejected deployment instead of a KeyError
+          (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/354)'
         - 'fix(modules): Apply options set to false when append is used (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/353)'
         - 'fix(role): Pass missing host template, user group and downtime options
           (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/351)'
