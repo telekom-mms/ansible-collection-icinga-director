@@ -105,6 +105,15 @@ class Icinga2APIObject(object):
         else:
             content = json.loads(rsp.read().decode("utf-8"))
 
+        # without a connection or a valid login no request can work,
+        # and it stays unknown whether an object exists.
+        if info["status"] < 0 or info["status"] in (401, 403):
+            action = {"POST": "saving", "DELETE": "deleting"}.get(method, "querying")
+            self.module.fail_json(
+                msg="bad return code while %s: %d. Error message: %s"
+                % (action, info["status"], error)
+            )
+
         return {"code": info["status"], "data": content, "error": error}
 
     def exists(self, find_by="name"):
@@ -318,6 +327,7 @@ class Icinga2APIObject(object):
             exists = self.exists()
         except Exception as e:
             self.module.fail_json(msg="exception when deleting: " + str(e))
+
         if exists:
             diff_result["before"] = "state: present\n"
             if state == "absent":
