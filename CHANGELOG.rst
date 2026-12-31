@@ -7,6 +7,11 @@ telekom\_mms.icinga\_director Release Notes
 v2.7.1
 ======
 
+Minor Changes
+-------------
+
+- fix(modules): Return errors when Icinga Director is unreachable or authentication fails (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/355)
+
 Bugfixes
 --------
 

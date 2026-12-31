@@ -3,6 +3,9 @@ ancestor:
 releases:
   2.7.1:
     changes:
+      minor_changes:
+        - 'fix(modules): Return errors when Icinga Director is unreachable or authentication
+          fails (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/355)'
       bugfixes:
         - 'fix(icinga_deploy): report a rejected deployment instead of a KeyError
           (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/354)'
